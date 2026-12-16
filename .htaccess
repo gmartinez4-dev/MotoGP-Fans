@@ -25,3 +25,10 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
     RewriteEngine On
     RewriteRule ^vendor/ - [F,L]
 </IfModule>
+
+
+# Redireccions a les pàgines d'error personalitzades
+ErrorDocument 403 /Diseny/Pagina_MGP/errors/error403.php
+ErrorDocument 404 /Diseny/Pagina_MGP/errors/error404.php
+ErrorDocument 405 /Diseny/Pagina_MGP/errors/error405.php
+ErrorDocument 500 /Diseny/Pagina_MGP/errors/error500.php
