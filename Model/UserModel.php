@@ -13,14 +13,14 @@
 
 class UserModel {
 
-    private $connexio;
+    private PDO $connexio;
 
-    public function __construct($connexio) {
+    public function __construct(PDO $connexio) {
         $this->connexio = $connexio;
     }
 
     // Comprovar si existeix l'usuari o el correu
-    public function existeixUsuari($usuari, $correu) {
+    public function existeixUsuari(string $usuari, string $correu): array|false {
 
         $sql = "SELECT id FROM usuaris
                 WHERE usuari = :usuari OR correu = :correu";
@@ -35,7 +35,7 @@ class UserModel {
     }
 
     // Registrar un usuari
-    public function registrarUsuari($usuari, $correu, $contrasenya, $data) {
+    public function registrarUsuari(string $usuari, string $correu, string $contrasenya, ?string $data): bool {
 
         $sql = "INSERT INTO usuaris
                 (usuari, correu, contrasenya, data_naixement)
@@ -52,7 +52,7 @@ class UserModel {
     }
 
     // Buscar usuari per nom
-    public function obtenirUsuari($usuari) {
+    public function obtenirUsuari(string $usuari): array|false {
 
         $sql = "SELECT * FROM usuaris WHERE usuari = :usuari";
 
@@ -63,7 +63,7 @@ class UserModel {
     }
 
     // Guardar un token de recordatori
-    public function guardarToken($usuariId, $selector, $tokenHash, $caducitat) {
+    public function guardarToken(int $usuariId, string $selector, string $tokenHash, string $caducitat): bool {
 
         $sql = "INSERT INTO remember_tokens
                 (user_id, selector, token_hash, expires_at)
@@ -80,7 +80,7 @@ class UserModel {
     }
 
     // Buscar un token pel selector
-    public function obtenirToken($selector) {
+    public function obtenirToken(string $selector): array|false {
 
         $sql = "SELECT * FROM remember_tokens
                 WHERE selector = :selector
@@ -95,7 +95,7 @@ class UserModel {
     }
 
     // Eliminar un token
-    public function eliminarToken($selector) {
+    public function eliminarToken(string $selector): bool {
 
         $sql = "DELETE FROM remember_tokens
                 WHERE selector = :selector";
@@ -107,8 +107,8 @@ class UserModel {
         ]);
     }
 
-        // Buscar usuari per ID
-    public function obtenirUsuariPerId($id) {
+    // Buscar usuari per ID
+    public function obtenirUsuariPerId(int $id): array|false {
 
         $sql = "SELECT id, usuari FROM usuaris
                 WHERE id = :id";
@@ -122,12 +122,12 @@ class UserModel {
         return $consulta->fetch(PDO::FETCH_ASSOC);
     }
 
-        // Obtenir totes les dades d'un usuari pel seu ID
-    public function obtenirPerfil($id) {
+    // Obtenir totes les dades d'un usuari pel seu ID
+    public function obtenirPerfil(int $id): array|false {
 
         $sql = "SELECT id, usuari, correu, data_naixement, foto_perfil, rol
-        FROM usuaris
-        WHERE id = :id";
+                FROM usuaris
+                WHERE id = :id";
 
         $consulta = $this->connexio->prepare($sql);
         $consulta->execute([
@@ -138,7 +138,7 @@ class UserModel {
     }
 
     // Actualitzar les dades del perfil
-    public function actualitzarPerfil($id, $usuari, $correu, $data) {
+    public function actualitzarPerfil(int $id, string $usuari, string $correu, ?string $data): bool {
 
         $sql = "UPDATE usuaris
                 SET usuari = :usuari,
@@ -157,7 +157,7 @@ class UserModel {
     }
 
     // Comprovar si el nom o el correu pertanyen a un altre usuari
-    public function existeixAltreUsuari($usuari, $correu, $id) {
+    public function existeixAltreUsuari(string $usuari, string $correu, int $id): array|false {
 
         $sql = "SELECT id FROM usuaris
                 WHERE (usuari = :usuari OR correu = :correu)
@@ -174,8 +174,8 @@ class UserModel {
         return $consulta->fetch(PDO::FETCH_ASSOC);
     }
 
-        // Actualitzar la fotografia del perfil
-    public function actualitzarFotoPerfil($id, $foto) {
+    // Actualitzar la fotografia del perfil
+    public function actualitzarFotoPerfil(int $id, string $foto): bool {
 
         $sql = "UPDATE usuaris
                 SET foto_perfil = :foto
@@ -189,8 +189,8 @@ class UserModel {
         ]);
     }
 
-        // Obtenir tots els usuaris
-    public function obtenirTotsUsuaris() {
+    // Obtenir tots els usuaris
+    public function obtenirTotsUsuaris(): array {
 
         $sql = "SELECT id, usuari, correu, rol
                 FROM usuaris
@@ -202,8 +202,8 @@ class UserModel {
         return $consulta->fetchAll(PDO::FETCH_ASSOC);
     }
 
-        // Eliminar un usuari i transferir els seus pilots a l'administrador
-    public function eliminarUsuari($id, $idAdmin) {
+    // Eliminar un usuari i transferir els seus pilots a l'administrador
+    public function eliminarUsuari(int $id, int $idAdmin): bool {
 
         try {
             // Iniciar una transacció
@@ -255,23 +255,22 @@ class UserModel {
         }
     }
 
+    // Guardar una cerca de l'usuari
+    public function guardarCerca(int $usuariId, string $terme): bool {
 
-        // Guardar una cerca de l'usuari
-        public function guardarCerca($usuariId, $terme) {
+        $sql = "INSERT INTO cerques_guardades (user_id, terme)
+                VALUES (:user_id, :terme)";
 
-            $sql = "INSERT INTO cerques_guardades (user_id, terme)
-                    VALUES (:user_id, :terme)";
+        $consulta = $this->connexio->prepare($sql);
 
-            $consulta = $this->connexio->prepare($sql);
-
-            return $consulta->execute([
-                ':user_id' => $usuariId,
-                ':terme' => $terme
-            ]);
-        }
+        return $consulta->execute([
+            ':user_id' => $usuariId,
+            ':terme' => $terme
+        ]);
+    }
 
     // Obtenir les cerques guardades d'un usuari
-    public function obtenirCerquesGuardades($usuariId) {
+    public function obtenirCerquesGuardades(int $usuariId): array {
 
         $sql = "SELECT id, terme, data_creacio
                 FROM cerques_guardades
@@ -288,7 +287,7 @@ class UserModel {
     }
 
     // Eliminar una cerca guardada
-    public function eliminarCercaGuardada($id, $usuariId) {
+    public function eliminarCercaGuardada(int $id, int $usuariId): bool {
 
         $sql = "DELETE FROM cerques_guardades
                 WHERE id = :id AND user_id = :user_id";
@@ -301,10 +300,8 @@ class UserModel {
         ]);
     }
 
-
-
-        // Comprovar si existeix un usuari pel seu correu
-    public function userExistsByEmail($correu) {
+    // Comprovar si existeix un usuari pel seu correu
+    public function userExistsByEmail(string $correu): array|false {
 
         $sql = "SELECT id FROM usuaris
                 WHERE correu = :correu";
@@ -318,7 +315,7 @@ class UserModel {
     }
 
     // Registrar un usuari nou mitjançant una xarxa social
-    public function insertNewSocialUser($usuari, $correu, $proveidor, $socialId) {
+    public function insertNewSocialUser(string $usuari, string $correu, string $proveidor, string $socialId): bool {
 
         $sql = "INSERT INTO usuaris
                 (usuari, correu, contrasenya, data_naixement, social_provider, social_id)
@@ -335,7 +332,7 @@ class UserModel {
     }
 
     // Obtenir el proveidor social d'un usuari
-    public function getUserSocialProvider($id) {
+    public function getUserSocialProvider(int $id): ?string {
 
         $sql = "SELECT social_provider FROM usuaris
                 WHERE id = :id";
@@ -350,9 +347,8 @@ class UserModel {
         return $resultat ? $resultat['social_provider'] : null;
     }
 
-
-        // Obtenir l'identificador del compte social d'un usuari
-    public function getUserSocialId($id) {
+    // Obtenir l'identificador del compte social d'un usuari
+    public function getUserSocialId(int $id): ?string {
 
         $sql = "SELECT social_id FROM usuaris
                 WHERE id = :id";
@@ -366,8 +362,4 @@ class UserModel {
 
         return $resultat ? $resultat['social_id'] : null;
     }
-
-    
 }
-
-?>

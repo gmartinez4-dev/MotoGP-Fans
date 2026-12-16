@@ -1,5 +1,5 @@
-<?php
 
+<?php
 
 /*
  * Projecte: MotoGP Fans
@@ -8,7 +8,6 @@
  * Descripció: Mostra les dades del perfil de l'usuari
  * i permet modificar-les.
  */
-
 
 // Recuperar la sessió automàticament
 require_once __DIR__ . '/../Config/RecordarSessio.php';
@@ -77,73 +76,87 @@ unset($_SESSION['missatge_perfil']);
 
     <main id="contenido" class="contenido-principal" tabindex="-1">
 
-        <section>
-            <h1>El meu perfil</h1>
+        <section class="panell-perfil">
 
-            <p>Aquí pots consultar i modificar les teves dades personals.</p>
+            <div class="perfil-capcalera">
+                <span class="perfil-etiqueta">EL MEU COMPTE</span>
+                <h1>El meu perfil</h1>
+                <p>Aquí pots consultar i modificar les teves dades personals.</p>
+            </div>
 
-            <form action="../Controlador/PerfilController.php" method="POST" enctype="multipart/form-data">
+            <div class="perfil-contingut">
 
+                <form action="../Controlador/PerfilController.php" method="POST" enctype="multipart/form-data">
 
-        <?php if (!empty($usuari['foto_perfil'])): ?>
-            <img
-                src="<?= htmlspecialchars($usuari['foto_perfil'], ENT_QUOTES, 'UTF-8') ?>"
-                alt="Fotografia de perfil"
-                width="150"
-                height="150"
-                style="object-fit: cover; border-radius: 50%;"
-            >
-        <?php else: ?>
-            <img
-                src="../Img/moto_default.webp"
-                alt="Motocicleta de competició de MotoGP"
-                width="150"
-                height="150"
-                style="object-fit: cover; border-radius: 50%;"
-            >
-        <?php endif; ?>
-        
-            <label for="foto_perfil">Fotografia de perfil</label>
+                    <div class="perfil-fotografia">
+                        <h2>Fotografia de perfil</h2>
 
-                <input
-                 type="file"
-                 id="foto_perfil"
-                 name="foto_perfil"
-                 accept="image/jpeg,image/png,image/webp"
-                >
+                        <?php if (!empty($usuari['foto_perfil'])): ?>
+                            <img
+                                src="<?= htmlspecialchars($usuari['foto_perfil'], ENT_QUOTES, 'UTF-8') ?>"
+                                alt="Fotografia de perfil"
+                                width="150"
+                                height="150"
+                                style="object-fit: cover; border-radius: 50%;"
+                            >
+                        <?php else: ?>
+                            <img
+                                src="../Img/moto_default.webp"
+                                alt="Motocicleta de competició de MotoGP"
+                                width="150"
+                                height="150"
+                                style="object-fit: cover; border-radius: 50%;"
+                            >
+                        <?php endif; ?>
 
-                <label for="usuari">Nom d'usuari</label>
-                <input
-                    type="text"
-                    id="usuari"
-                    name="usuari"
-                    value="<?= htmlspecialchars($usuari['usuari'], ENT_QUOTES, 'UTF-8') ?>"
-                    required
-                >
+                        <label for="foto_perfil">Canviar fotografia</label>
+                        <input
+                            type="file"
+                            id="foto_perfil"
+                            name="foto_perfil"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+                    </div>
 
-                <label for="correu">Correu electrònic</label>
-                <input
-                    type="email"
-                    id="correu"
-                    name="correu"
-                    value="<?= htmlspecialchars($usuari['correu'], ENT_QUOTES, 'UTF-8') ?>"
-                    required
-                >
+                    <div class="perfil-dades">
+                        <h2>Les meves dades</h2>
 
-                <label for="data_naixement">Data de naixement</label>
-                <input
-                    type="date"
-                    id="data_naixement"
-                    name="data_naixement"
-                    value="<?= htmlspecialchars($usuari['data_naixement'], ENT_QUOTES, 'UTF-8') ?>"
-                    required
-                >
+                        <label for="usuari">Nom d'usuari</label>
+                        <input
+                            type="text"
+                            id="usuari"
+                            name="usuari"
+                            value="<?= htmlspecialchars($usuari['usuari'], ENT_QUOTES, 'UTF-8') ?>"
+                            required
+                        >
 
-                <button type="submit" name="actualitzar">
-                    Guardar canvis
-                </button>
+                        <label for="correu">Correu electrònic</label>
+                        <input
+                            type="email"
+                            id="correu"
+                            name="correu"
+                            value="<?= htmlspecialchars($usuari['correu'], ENT_QUOTES, 'UTF-8') ?>"
+                            required
+                        >
 
-            </form>
+                        <label for="data_naixement">Data de naixement</label>
+                        <input
+                            type="date"
+                            id="data_naixement"
+                            name="data_naixement"
+                            value="<?= htmlspecialchars($usuari['data_naixement'], ENT_QUOTES, 'UTF-8') ?>"
+                            required
+                        >
+
+                        <button type="submit" name="actualitzar">
+                            Guardar canvis
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
         </section>
 
     </main>

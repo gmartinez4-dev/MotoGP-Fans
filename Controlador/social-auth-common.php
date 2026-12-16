@@ -10,9 +10,6 @@
  * proveïdors socials i la gestió dels comptes d'usuari.
  */
 
-
-
-
 // Iniciar la sessió
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -25,8 +22,7 @@ require_once __DIR__ . '/../Model/UserModel.php';
 $model = new UserModel($connexio);
 
 // Funció comuna per gestionar l'inici de sessió social
-// Funció comuna per gestionar l'inici de sessió social
-function gestionarLoginSocial($proveidor, $perfil) {
+function gestionarLoginSocial(string $proveidor, object $perfil): void {
 
     global $model, $connexio;
 

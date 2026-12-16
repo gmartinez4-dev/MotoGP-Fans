@@ -64,64 +64,68 @@ unset($_SESSION['missatge_admin']);
 
     <main id="contenido" class="contenido-principal" tabindex="-1">
 
-        <section>
-            <h1>Administració d'usuaris</h1>
+        <section class="panell-administracio">
+            <div class="administracio-capcalera">
+                <span class="administracio-etiqueta">PANELL DE CONTROL</span>
+                <h1>Administració d'usuaris</h1>
+                <p>Des d'aquesta pàgina pots consultar i gestionar els usuaris registrats.</p>
+            </div>
 
-            <p>Des d'aquesta pàgina pots consultar i gestionar els usuaris registrats.</p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nom d'usuari</th>
-                        <th>Correu electrònic</th>
-                        <th>Rol</th>
-                        <th>Accions</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <?php foreach ($usuaris as $usuari): ?>
-
+            <div class="taula-usuaris-contenidor">
+                <table class="taula-usuaris">
+                    <thead>
                         <tr>
-                            <td><?= htmlspecialchars($usuari['id'], ENT_QUOTES, 'UTF-8') ?></td>
-
-                            <td><?= htmlspecialchars($usuari['usuari'], ENT_QUOTES, 'UTF-8') ?></td>
-
-                            <td><?= htmlspecialchars($usuari['correu'], ENT_QUOTES, 'UTF-8') ?></td>
-
-                            <td><?= htmlspecialchars($usuari['rol'], ENT_QUOTES, 'UTF-8') ?></td>
-
-                            <td>
-
-                                <?php if ((int) $usuari['id'] !== (int) $_SESSION['user_id']): ?>
-
-                                    <form action="../Controlador/AdminController.php" method="POST"
-                                        onsubmit="return confirm('Segur que vols eliminar aquest usuari?');">
-
-                                        <input type="hidden" name="id"
-                                            value="<?= (int) $usuari['id'] ?>">
-
-                                        <button type="submit" name="eliminar">
-                                            Eliminar
-                                        </button>
-
-                                    </form>
-
-                                <?php else: ?>
-
-                                    <span>El teu compte</span>
-
-                                <?php endif; ?>
-
-                            </td>
+                            <th>ID</th>
+                            <th>Nom d'usuari</th>
+                            <th>Correu electrònic</th>
+                            <th>Rol</th>
+                            <th>Accions</th>
                         </tr>
+                    </thead>
 
-                    <?php endforeach; ?>
+                    <tbody>
 
-                </tbody>
-            </table>
+                        <?php foreach ($usuaris as $usuari): ?>
+
+                            <tr>
+                                <td><?= htmlspecialchars($usuari['id'], ENT_QUOTES, 'UTF-8') ?></td>
+
+                                <td><?= htmlspecialchars($usuari['usuari'], ENT_QUOTES, 'UTF-8') ?></td>
+
+                                <td><?= htmlspecialchars($usuari['correu'], ENT_QUOTES, 'UTF-8') ?></td>
+
+                                <td><?= htmlspecialchars($usuari['rol'], ENT_QUOTES, 'UTF-8') ?></td>
+
+                                <td>
+
+                                    <?php if ((int) $usuari['id'] !== (int) $_SESSION['user_id']): ?>
+
+                                        <form action="../Controlador/AdminController.php" method="POST"
+                                            onsubmit="return confirm('Segur que vols eliminar aquest usuari?');">
+
+                                            <input type="hidden" name="id"
+                                                value="<?= (int) $usuari['id'] ?>">
+
+                                            <button type="submit" name="eliminar">
+                                                Eliminar
+                                            </button>
+
+                                        </form>
+
+                                    <?php else: ?>
+
+                                        <span>El teu compte</span>
+
+                                    <?php endif; ?>
+
+                                </td>
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    </tbody>
+                </table>
+            </div>
 
         </section>
 

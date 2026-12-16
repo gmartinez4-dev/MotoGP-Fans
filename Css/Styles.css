@@ -840,3 +840,656 @@ textarea:focus-visible {
         border-color: CanvasText;
     }
 }
+
+
+
+
+/* ========================================
+   PÀGINA DE PILOTS - DISSENY ESPORTIU
+======================================== */
+
+.seccio-pilots {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 35px;
+    background: #111C28;
+    color: #FFFFFF;
+    border: 1px solid #26394B;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.seccio-pilots h1 {
+    color: #FFFFFF;
+    font-size: 36px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+    margin: 0 0 12px;
+    padding-bottom: 18px;
+    border-bottom: 4px solid #FFB800;
+}
+
+.seccio-pilots > p {
+    color: #AFC1D0;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.seccio-pilots h2 {
+    color: #FFFFFF;
+    font-size: 23px;
+    text-transform: uppercase;
+    margin: 35px 0 18px;
+    padding-left: 13px;
+    border-left: 4px solid #55C5E9;
+}
+
+.seccio-pilots h3 {
+    color: #55C5E9;
+    margin-top: 0;
+}
+
+/* Formularis */
+
+.seccio-pilots > form:not(.formulari-pilot),
+.formulari-pilot {
+    padding: 22px;
+    margin: 20px 0;
+    background: #1B2A39;
+    border: 1px solid #30475C;
+    border-radius: 10px;
+}
+
+.formulari-pilot {
+    max-width: 650px;
+}
+
+.seccio-pilots label {
+    display: block;
+    margin: 12px 0 7px;
+    color: #DCEAF3;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.seccio-pilots input,
+.seccio-pilots select {
+    max-width: 100%;
+    padding: 12px 14px;
+    background: #0D1721;
+    color: #FFFFFF;
+    border: 1px solid #40576B;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.seccio-pilots > form input[type="text"] {
+    width: 100%;
+}
+
+.formulari-pilot input,
+.formulari-pilot select {
+    width: 100%;
+}
+
+.seccio-pilots input::placeholder {
+    color: #91A4B5;
+}
+
+.seccio-pilots input:focus,
+.seccio-pilots select:focus {
+    outline: 2px solid #FFB800;
+    outline-offset: 2px;
+    border-color: #FFB800;
+}
+
+/* Botons */
+
+.seccio-pilots .boto-pilot,
+.seccio-pilots button {
+    display: inline-block;
+    padding: 11px 18px;
+    margin: 5px 3px;
+    background: #FFB800;
+    color: #111C28;
+    border: 2px solid #FFB800;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.seccio-pilots .boto-pilot:hover,
+.seccio-pilots button:hover {
+    background: #55C5E9;
+    border-color: #55C5E9;
+    color: #111C28;
+    transform: translateY(-2px);
+}
+
+/* Cerques guardades */
+
+.cerques-guardades {
+    margin: 25px 0;
+    padding: 22px;
+    background: #1B2A39;
+    border: 1px solid #30475C;
+    border-left: 4px solid #55C5E9;
+    border-radius: 10px;
+}
+
+.cerca-guardada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #30475C;
+}
+
+.cerca-guardada:last-child {
+    border-bottom: none;
+}
+
+.cerca-guardada a {
+    color: #55C5E9;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cerca-guardada a:hover {
+    color: #FFB800;
+}
+
+/* Taula */
+
+.taula-pilots {
+    display: block;
+    width: 100%;
+    margin: 25px 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+    border-radius: 9px;
+}
+
+.taula-pilots th,
+.taula-pilots td {
+    padding: 15px;
+    border-bottom: 1px solid #30475C;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.taula-pilots th {
+    background: #087CA7;
+    color: #FFFFFF;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.taula-pilots td {
+    background: #1B2A39;
+    color: #E5EDF3;
+    font-size: 14px;
+}
+
+.taula-pilots tbody tr:nth-child(even) td {
+    background: #152331;
+}
+
+.taula-pilots tbody tr:hover td {
+    background: #263D50;
+}
+
+.taula-pilots td form {
+    margin: 5px 0;
+}
+
+.taula-pilots td select {
+    min-width: 110px;
+}
+
+/* Missatges */
+
+.missatge-error {
+    margin: 20px 0;
+    padding: 15px;
+    color: #FFD6D6;
+    background: #4A2028;
+    border: 1px solid #B94A55;
+    border-radius: 8px;
+}
+
+.seccio-pilots > p:not(:first-child) {
+    line-height: 1.6;
+}
+
+/* Paginació */
+
+.paginacio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 30px 0 5px;
+}
+
+.paginacio a,
+.paginacio strong {
+    min-width: 42px;
+    padding: 11px 14px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.paginacio a {
+    color: #FFFFFF;
+    background: #263D50;
+    border: 1px solid #40576B;
+}
+
+.paginacio a:hover {
+    color: #111C28;
+    background: #FFB800;
+    border-color: #FFB800;
+}
+
+.paginacio strong {
+    color: #111C28;
+    background: #FFB800;
+    border: 1px solid #FFB800;
+}
+
+/* Adaptació a pantalles petites */
+
+@media (max-width: 768px) {
+    .seccio-pilots {
+        margin: 25px 12px;
+        padding: 22px;
+    }
+
+    .seccio-pilots h1 {
+        font-size: 28px;
+    }
+
+    .seccio-pilots h2 {
+        font-size: 20px;
+    }
+
+    .taula-pilots {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .seccio-pilots {
+        margin: 15px 7px;
+        padding: 15px;
+    }
+
+    .seccio-pilots h1 {
+        font-size: 24px;
+    }
+
+    .seccio-pilots > form:not(.formulari-pilot),
+    .formulari-pilot {
+        padding: 14px;
+    }
+
+    .seccio-pilots .boto-pilot,
+    .seccio-pilots button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+}
+
+
+/* Ordenació de pilots en horitzontal */
+
+.seccio-pilots form:has(#ordre) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.seccio-pilots form:has(#ordre) label {
+    display: inline-block;
+    margin: 0;
+}
+
+.seccio-pilots form:has(#ordre) select {
+    min-width: 130px;
+    margin: 0;
+}
+
+.seccio-pilots form:has(#ordre) button {
+    margin: 0;
+}
+
+
+
+/* ========================================
+   PÀGINA D'ADMINISTRACIÓ
+======================================== */
+
+.panell-administracio {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 35px;
+    background: #111C28;
+    color: #FFFFFF;
+    border: 1px solid #26394B;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Capçalera del panell */
+
+.administracio-capcalera {
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 4px solid #FFB800;
+}
+
+.administracio-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 7px 12px;
+    background: #087CA7;
+    color: #FFFFFF;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.administracio-capcalera h1 {
+    margin: 0 0 12px;
+    color: #FFFFFF;
+    font-size: 34px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.administracio-capcalera p {
+    margin: 0;
+    color: #AFC1D0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Contenidor de la taula */
+
+.taula-usuaris-contenidor {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 9px;
+}
+
+/* Taula d'usuaris */
+
+.taula-usuaris {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.taula-usuaris th,
+.taula-usuaris td {
+    padding: 16px;
+    border-bottom: 1px solid #30475C;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.taula-usuaris th {
+    background: #087CA7;
+    color: #FFFFFF;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.taula-usuaris td {
+    background: #1B2A39;
+    color: #E5EDF3;
+    font-size: 14px;
+}
+
+.taula-usuaris tbody tr:nth-child(even) td {
+    background: #152331;
+}
+
+.taula-usuaris tbody tr:hover td {
+    background: #263D50;
+}
+
+/* Botó d'eliminar */
+
+.taula-usuaris button {
+    padding: 10px 16px;
+    background: #B83232;
+    color: #FFFFFF;
+    border: 2px solid #B83232;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.taula-usuaris button:hover {
+    background: #FFB800;
+    color: #111C28;
+    border-color: #FFB800;
+    transform: translateY(-2px);
+}
+
+.taula-usuaris form {
+    margin: 0;
+}
+
+.taula-usuaris td span {
+    color: #55C5E9;
+    font-weight: bold;
+}
+
+/* Adaptació a mòbils */
+
+@media (max-width: 768px) {
+    .panell-administracio {
+        margin: 25px 12px;
+        padding: 22px;
+    }
+
+    .administracio-capcalera h1 {
+        font-size: 27px;
+    }
+
+    .taula-usuaris th,
+    .taula-usuaris td {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .panell-administracio {
+        margin: 15px 7px;
+        padding: 15px;
+    }
+
+    .administracio-capcalera h1 {
+        font-size: 23px;
+    }
+
+    .taula-usuaris th,
+    .taula-usuaris td {
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+
+
+/* ========================================
+   PERFIL D'USUARI
+======================================== */
+
+.panell-perfil {
+    max-width: 1050px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #111C28;
+    border: 1px solid #26394B;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    color: #FFFFFF;
+}
+
+.perfil-capcalera {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #FFB800;
+}
+
+.perfil-etiqueta {
+    color: #55C5E9;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.perfil-capcalera h1 {
+    margin: 10px 0;
+    color: #FFFFFF;
+    font-size: 32px;
+    text-transform: uppercase;
+}
+
+.perfil-capcalera p {
+    color: #B8C7D3;
+    margin: 0;
+}
+
+.perfil-contingut form {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 35px;
+}
+
+.perfil-fotografia,
+.perfil-dades {
+    padding: 25px;
+    background: #172635;
+    border: 1px solid #26394B;
+    border-radius: 12px;
+}
+
+.perfil-fotografia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.perfil-fotografia h2,
+.perfil-dades h2 {
+    width: 100%;
+    margin: 0 0 25px;
+    color: #FFB800;
+    font-size: 19px;
+}
+
+.perfil-fotografia img {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 25px;
+    object-fit: cover;
+    border: 3px solid #FFB800;
+    border-radius: 50%;
+}
+
+.perfil-fotografia label,
+.perfil-dades label {
+    display: block;
+    width: 100%;
+    margin: 15px 0 8px;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.perfil-fotografia input[type="file"],
+.perfil-dades input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background: #0D1721;
+    color: #FFFFFF;
+    border: 1px solid #344B60;
+    border-radius: 6px;
+}
+
+.perfil-fotografia input[type="file"] {
+    font-size: 13px;
+}
+
+.perfil-dades input:focus,
+.perfil-fotografia input:focus {
+    outline: 2px solid #55C5E9;
+    outline-offset: 2px;
+    border-color: #55C5E9;
+}
+
+.perfil-dades button {
+    display: block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #FFB800;
+    color: #111C28;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.perfil-dades button:hover {
+    background: #FFD04A;
+}
+
+.perfil-dades button:focus-visible {
+    outline: 3px solid #55C5E9;
+    outline-offset: 3px;
+}
+
+/* Disseny adaptable per a mòbils */
+@media (max-width: 700px) {
+    .panell-perfil {
+        margin: 25px 15px;
+        padding: 20px;
+    }
+
+    .perfil-contingut form {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .perfil-capcalera h1 {
+        font-size: 25px;
+    }
+
+    .perfil-fotografia,
+    .perfil-dades {
+        padding: 20px;
+    }
+}
