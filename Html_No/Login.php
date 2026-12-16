@@ -1,5 +1,15 @@
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: Login.php
+ * Descripció: Mostra el formulari d'inici de sessió
+ * i les opcions d'autenticació social.
+ */
+
+
 // Iniciar la sessió
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

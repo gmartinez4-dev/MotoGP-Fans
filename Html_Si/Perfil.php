@@ -1,5 +1,15 @@
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: Perfil.php
+ * Descripció: Mostra les dades del perfil de l'usuari
+ * i permet modificar-les.
+ */
+
+
 // Recuperar la sessió automàticament
 require_once __DIR__ . '/../Config/RecordarSessio.php';
 

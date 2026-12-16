@@ -1,6 +1,16 @@
 
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: PilotController.php
+ * Descripció: Gestiona les operacions relacionades amb els pilots,
+ * les cerques, l'ordenació i la seva administració.
+ */
+
+
 // Comprovar i recuperar la sessió automàticament
 require_once __DIR__ . '/../Config/RecordarSessio.php';
 

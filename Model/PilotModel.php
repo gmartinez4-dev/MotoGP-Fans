@@ -1,6 +1,16 @@
 
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: PilotModel.php
+ * Descripció: Gestiona les operacions de la base de dades
+ * relacionades amb els pilots i els equips.
+ */
+
+
 class PilotModel {
 
     private $connexio;

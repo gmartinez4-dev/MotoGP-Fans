@@ -1,6 +1,14 @@
 
 <?php
 
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: AuthController.php
+ * Descripció: Gestiona el registre d'usuaris i l'inici de sessió,
+ * incloent-hi la verificació reCAPTCHA i l'opció Recordar-me.
+ */
+
 session_start();
 
 // Incloem la connexió i el model

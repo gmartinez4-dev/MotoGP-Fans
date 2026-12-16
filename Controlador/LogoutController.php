@@ -1,5 +1,15 @@
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: LogoutController.php
+ * Descripció: Gestiona el tancament de sessió,
+ * elimina la cookie Recordar-me i revoca el token associat.
+ */
+
+
 session_start();
 
 // Carregar la connexió i el model

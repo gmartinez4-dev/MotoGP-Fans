@@ -1,7 +1,16 @@
 
 <!DOCTYPE html>
+<!--
+    Projecte: MotoGP Fans
+    Autor: Gerard Martínez
+    Fitxer: Registre.php
+    Descripció: Mostra el formulari de registre de nous usuaris
+    i valida les dades mitjançant els atributs HTML.
+-->
 <html lang="ca">
 
+
+<!-- Contingut principal de la pàgina de registre -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,6 +47,7 @@
     <main
         class="mx-auto flex min-h-screen w-full max-w-[1920px] flex-col items-center justify-center gap-8 px-4 py-8 sm:px-6 lg:flex-row lg:justify-center lg:gap-0 lg:px-0 lg:py-10">
 
+        <!-- Presentació de MotoGP Fans i enllaç per tornar a l'inici -->
         <section class="w-full max-w-[613px] text-center lg:mr-10 lg:text-left">
 
             <img src="../Img/Logotip_Sessio.webp" alt="Logotip de MotoGP Fans"
@@ -70,6 +80,8 @@
                 Crear un compte
             </h2>
 
+
+            <!-- Enviament de les dades de registre al controlador d'autenticació -->
             <form class="flex flex-col gap-3 sm:gap-4" action="../Controlador/AuthController.php" method="post">
 
                 <input type="hidden" name="accio" value="registre">
@@ -98,8 +110,9 @@
 
                 </div>
 
-                <div class="flex flex-col gap-2">
+                    <div class="flex flex-col gap-2">
 
+                    <!-- Camp de contrasenya amb requisits mínims de seguretat -->
                     <label for="contrasenya" class="font-semibold text-[#064D68]">
                         Contrasenya
                     </label>
@@ -119,7 +132,8 @@
                 </div>
 
                 <div class="flex flex-col gap-2">
-
+                    
+                    <!-- Camp per introduir la data de naixement -->
                     <label for="data-naixement" class="font-semibold text-[#064D68]">
                         Data de naixement
                     </label>
@@ -129,6 +143,7 @@
 
                 </div>
 
+                <!-- Botó per enviar el formulari de registre -->
                 <button type="submit"
                     class="mt-1 flex min-h-[50px] w-full items-center justify-center rounded-xl bg-[#FFB800] px-6 py-2 text-lg font-bold text-black transition hover:bg-[#E5A600] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-black focus-visible:ring-2 focus-visible:ring-white active:scale-[0.99]">
                     Crear compte

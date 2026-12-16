@@ -1,3 +1,12 @@
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: Styles.css
+ * Descripció: Defineix els estils visuals i l'adaptació
+ * responsive de les pàgines de l'aplicació.
+ */
+
 @import "tailwindcss";
 /* Limita la detección de clases de Tailwind al directorio del proyecto. */
 @source "../";

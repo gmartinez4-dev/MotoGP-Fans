@@ -1,6 +1,16 @@
 
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: UserModel.php
+ * Descripció: Gestiona les operacions de la base de dades
+ * relacionades amb els usuaris, les sessions i les cerques.
+ */
+
+
 class UserModel {
 
     private $connexio;

@@ -1,6 +1,18 @@
 
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: social-auth-common.php
+ * Descripció: Centralitza la lògica d'autenticació mitjançant
+ * proveïdors socials i la gestió dels comptes d'usuari.
+ */
+
+
+
+
 // Iniciar la sessió
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

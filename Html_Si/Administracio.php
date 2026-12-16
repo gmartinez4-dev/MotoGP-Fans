@@ -1,6 +1,19 @@
 
 <?php
 
+
+
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: Administracio.php
+ * Descripció: Mostra el panell d'administració
+ * i permet gestionar els comptes d'usuari.
+ */
+
+
+
 // Recuperar la sessió automàticament
 require_once __DIR__ . '/../Config/RecordarSessio.php';
 

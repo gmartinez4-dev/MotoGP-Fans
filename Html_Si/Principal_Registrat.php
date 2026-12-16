@@ -1,6 +1,14 @@
 
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: Principal_Registrat.php
+ * Descripció: Mostra la pàgina principal dels usuaris registrats.
+ */
+
 // Comprovar i recuperar la sessió automàticament
 require_once __DIR__ . '/../Config/RecordarSessio.php';
 

@@ -1,5 +1,15 @@
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: AdminController.php
+ * Descripció: Gestiona l'administració dels usuaris,
+ * comprova els permisos i permet eliminar comptes.
+ */
+
+
 // Recuperar la sessió automàticament
 require_once __DIR__ . '/../Config/RecordarSessio.php';
 

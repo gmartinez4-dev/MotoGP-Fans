@@ -1,5 +1,15 @@
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: RecordarSessio.php
+ * Descripció: Recupera automàticament la sessió dels usuaris
+ * que han activat l'opció Recordar-me.
+ */
+
+
 // Iniciar la sessió si encara no està iniciada
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

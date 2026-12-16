@@ -1,6 +1,16 @@
 
 <?php
 
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: google.php
+ * Descripció: Gestiona l'autenticació dels usuaris mitjançant Google
+ * utilitzant la biblioteca HybridAuth.
+ */
+
+
 // Carregar la biblioteca HybridAuth
 require_once __DIR__ . '/../../vendor/autoload.php';
 

@@ -1,5 +1,15 @@
 
 <?php
+
+/*
+ * Projecte: MotoGP Fans
+ * Autor: Gerard Martínez
+ * Fitxer: Pilots.php
+ * Descripció: Mostra i gestiona el llistat de pilots,
+ * incloent-hi la cerca, l'ordenació, la paginació,
+ * la creació, l'edició i l'eliminació de pilots.
+ */
+
 function escapar($valor) {
     return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
 }
@@ -8,6 +18,7 @@ function escapar($valor) {
 <!DOCTYPE html>
 <html lang="ca">
 
+<!-- Configuració inicial de la pàgina i càrrega dels estils -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -104,6 +115,8 @@ function escapar($valor) {
 
 <body>
 
+
+<!-- Capçalera amb el logotip, la navegació i les opcions de l'usuari -->
 <header class="capçelera">
 
     <img class="logo"
@@ -148,6 +161,8 @@ function escapar($valor) {
 
 </header>
 
+
+<!-- Contingut principal de la gestió de pilots -->
 <main class="seccio-pilots">
 
     <h1>Pilots de MotoGP</h1>
@@ -169,7 +184,8 @@ function escapar($valor) {
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
-
+        
+        <!-- Formulari per crear o modificar les dades d'un pilot -->
         <form class="formulari-pilot"
               action="../Controlador/PilotController.php"
               method="POST">
@@ -358,6 +374,7 @@ function escapar($valor) {
 
     <?php else: ?>
 
+        <!-- Taula amb les dades dels pilots i les accions disponibles -->
         <table class="taula-pilots">
 
             <thead>
@@ -478,6 +495,7 @@ function escapar($valor) {
 
     <?php endif; ?>
 
+    <!-- Navegació entre les diferents pàgines del llistat -->
     <nav class="paginacio" aria-label="Paginació de pilots">
 
         <?php if ($pagina > 1): ?>
@@ -514,6 +532,8 @@ function escapar($valor) {
 
 </main>
 
+
+<!-- Peu de pàgina amb la informació del projecte -->
 <footer class="peu-pagina">
 
     <div class="peu-contingut">
