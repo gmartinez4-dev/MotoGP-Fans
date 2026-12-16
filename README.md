@@ -128,7 +128,7 @@ També s'utilitzen cookies i tokens per implementar la funcionalitat de recordar
 
 La base de dades utilitzada pel projecte s'anomena:
 
-`Pagina_MotoGP`
+`pagina_motogp`
 
 Està desenvolupada amb MySQL i conté les taules principals següents:
 
@@ -302,9 +302,13 @@ El compte s'ha creat mitjançant el formulari de registre habitual. Posteriormen
 
 - **Usuari:** `admin`
 - **Correu electrònic:** `admin@motogpfans.local`
-- **Contrasenya:** La contrasenya establerta durant el registre.
+- **Contrasenya:** `MotoGP2026!`
 
 La contrasenya s'emmagatzema a la base de dades mitjançant `password_hash()`.
+
+El fitxer SQL inclou aquest compte d'administrador i diversos comptes ficticis per facilitar les proves de l'aplicació.
+
+**Contrasenya dels comptes de demostració:** `MotoGP2026!`
 
 ## 9. Control de versions amb Git
 
