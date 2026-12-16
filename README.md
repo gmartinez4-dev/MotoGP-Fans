@@ -85,6 +85,8 @@ Quan s'elimina un usuari que havia creat pilots, aquests poden ser reasignats a 
 
 Aquesta reasignació només s'aplica als pilots que pertanyien a l'usuari eliminat.
 
+L'administrador podra reassignar els pilots que estan en el seu poder, una vegada reasignats ja no els podra tocar.
+
 ### Gestió d'equips
 
 L'aplicació disposa d'informació dels equips de MotoGP, emmagatzemada a la taula `equips`.
@@ -165,7 +167,6 @@ Per configurar la base de dades:
 
 L'aplicació està organitzada en diferents directoris per separar la configuració, els models, els controladors i les vistes.
 
-```text
 Pagina_MGP/
 │
 ├── Config/
@@ -206,7 +207,7 @@ Pagina_MGP/
 ├── composer.json
 ├── composer.lock
 └── ...
-```
+
 
 **Nota:** l'estructura anterior mostra els directoris i fitxers principals. També hi ha altres fitxers necessaris per al funcionament de l'aplicació.
 
@@ -274,9 +275,9 @@ Per executar el projecte en un entorn local cal disposar de:
 5. Revisar la configuració de connexió a `Config/conexio.php`.
 6. Instal·lar les dependències de Composer des del directori principal del projecte:
 
-```bash
+
 composer install
-```
+
 
 7. Configurar les credencials OAuth de Google i GitHub a `Config/social-auth.php`.
 8. Comprovar que les URL de retorn configurades als proveïdors OAuth coincideixen amb les del projecte.
@@ -284,9 +285,8 @@ composer install
 
 URL local:
 
-```text
 http://localhost/Diseny/Pagina_MGP/
-```
+
 
 ### Credencials OAuth
 
