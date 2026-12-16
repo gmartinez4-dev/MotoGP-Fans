@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -11,112 +12,132 @@
 
 <body>
 
-   /*Hola*/
-
+    <a href="#contenido" class="saltar-contenido">
+        Salta al contingut principal
+    </a>
 
     <header class="capçelera">
-        <img class="logo" src="./Img/Logotipo-MotoGP-de-velocidad-y-color.webp" alt="Logo MotoGP">
+        <img class="logo" src="./Img/Logotipo-MotoGP-de-velocidad-y-color.webp"
+            alt="Logotip de MotoGP Fans">
 
-        <nav class="menu">
+        <nav class="menu" aria-label="Navegació principal">
             <a href="./Index.html">Inici</a>
             <a href="./Html_No/Fans-Zone.html">Fans Zone</a>
-            <a href="./Html_NO/Historial.html">Historial de campions</a>
+            <a href="./Html_No/Historial.html">Historial de campions</a>
             <a href="./Html_No/Circuits.html">Circuits</a>
-            <a href="./Html_No/Pilots.html">pilots</a>
+            <a href="./Controlador/PilotController.php">Pilots</a>
         </nav>
 
         <div class="acces">
-            <a class="login" href="./Html_No/Login.html">Log in</a>
-            <a class="signup" href="./Html_No/Registre.html">Sign Up</a>
+            <a class="login" href="./Html_No/Login.php">Inicia sessió</a>
+            <a class="signup" href="./Html_No/Registre.php">Registra't</a>
         </div>
     </header>
-    <main class="contenido-principal">
 
+    <main id="contenido" class="contenido-principal" tabindex="-1">
 
         <section class="banner">
 
-            <img src="./Img/Adelantamiento-MotoGP-a-toda-velocidad.webp" alt="Imagen principal de MotoGP">
+            <img src="./Img/Adelantamiento-MotoGP-a-toda-velocidad.webp"
+                alt="Dos pilots de MotoGP competint en un avançament">
 
             <div class="banner-contenido">
 
-
                 <h1 class="banner-titulo">
-                    <span>Bienvenido a la zona de fans de MotoGP</span>
+                    <span>Benvingut a la zona de fans de MotoGP</span>
                 </h1>
 
-
                 <a href="./Html_No/Clasificació_carrera.html" class="banner-boton">
-                    Descubre la clasificación del munial de MotoGP
+                    Descobreix la classificació del mundial de MotoGP
                 </a>
 
             </div>
 
         </section>
 
+        <nav class="menu-secundari" aria-label="Seccions destacades">
+
+            <a href="./Html_No/Calendari.html">
+                <div>
+                    <h2>Calendari</h2>
+                    <p>Consulta el calendari de curses</p>
+                </div>
+            </a>
+
+            <a href="./Html_No/Equips.html">
+                <div>
+                    <h2>Equips</h2>
+                    <p>Consulta la informació dels equips de MotoGP</p>
+                </div>
+            </a>
+
+            <a href="./Html_No/Clasificació_carrera.html">
+                <div>
+                    <h2>Classificació de l'últim Gran Premi</h2>
+                    <p>Consulta la classificació de l'últim Gran Premi</p>
+                </div>
+            </a>
+
+            <a href="./Html_No/Noticias.html">
+                <div>
+                    <h2>Notícies</h2>
+                    <p>Descobreix les últimes notícies del món de MotoGP</p>
+                </div>
+            </a>
+
+        </nav>
+
+        <section class="proxima-carrera" aria-labelledby="titol-carrera">
+
+            <h2 id="titol-carrera" class="proxima-carrera-titulo">
+                Pròxima cursa
+            </h2>
+
+            <div class="targeta-carrera">
+
+                <div class="foto-circuit">
+                    <img src="./Img/Australian-Motorcycle-Grand-Prix.webp"
+                        alt="Vista del circuit del Gran Premi d'Austràlia">
+                </div>
+
+                <div class="info-circuit">
+
+                    <h3 class="nom-circuit" lang="en">
+                        Australian Motorcycle Grand Prix
+                    </h3>
+
+                    <p class="dades-circuit">
+                        25 d'octubre de 2026, 27 voltes, 4,448 km i 12 corbes
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
-    <nav class="menu-secundari">
+    <footer class="peu-pagina">
 
-        <a href="/Html_No/Calendari.html">
-            <div>
-                <h2>Calendari</h2>
-                <p>Consulta el calendari de carreras</p>
-            </div>
-        </a>
-        <a href="/Html_No/Equips.html">
-            <div>
-                <h2>Equips</h2>
-                <p>Consulta la información de los equipos de MotoGP</p>
-            </div>
-        </a>
-        <a href="/Html_No/Clasificació_carrera.html">
-            <div>
-                <h2>Clasificació Ultim Gran Premi</h2>
-                <p>Consulta la clasificació del últim Gran Premi</p>
-            </div>
-        </a>
+        <div class="peu-contingut">
 
-        <a href="/Html_No/Noticias.html">
-            <div>
-                <h2>Noticies</h2>
-                <p>Descubreix les últimes notícies del món de MotoGP</p>
-            </div>
+            <p class="titol-footer">MotoGP Fans</p>
 
-        </a>
-    </nav>
-    <section>
-        
-
-<section class="proxima-carrera">
-
-    <h2 class="proxima-carrera-titulo">
-        Pròxima Carrera
-    </h2>
-
-    <div class="targeta-carrera">
-
-        <div class="foto-circuit">
-            <img src="./Img/Australian-Motorcycle-Grand-Prix.webp" alt="Fotografía del circuito">
-        </div>
-
-        <div class="info-circuit">
-
-            <h3 class="nom-circuit">
-                Australian Motorcycle Grand Prix
-            </h3>
-
-            <p class="dades-circuit">
-                25 de Octubre de 2026, 27 voltes, 4.448 km, 12 curvas
-            </p>
+            <nav aria-label="Enllaços del peu de pàgina">
+                <a href="./Index.html">Inici</a>
+                <a href="./Html_No/Noticias.html">Notícies</a>
+                <a href="./Html_No/Equips.html">Equips</a>
+                <a href="./Controlador/PilotController.php">Pilots</a>
+            </nav>
 
         </div>
 
-    </div>
+        <p class="copyright">
+            © 2026 MotoGP Fans - Tots els drets reservats
+        </p>
 
-
-    </section>
+    </footer>
 
 </body>
-
 </html>

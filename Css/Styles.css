@@ -432,7 +432,14 @@ body {
 @media (max-width: 768px) {
 
     .menu-secundari {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2px;
+    }
+
+    .menu-secundari a {
+    height: auto;
+    min-height: 178px;
+    border-bottom: 2px solid #087CA7;
     }
 
     .menu-secundari a:nth-child(2) {
@@ -457,7 +464,7 @@ body {
     }
 
     .proxima-carrera {
-        margin-top: 60px;
+    margin-top: 110px;
     }
 
     .proxima-carrera-titulo {
@@ -520,5 +527,307 @@ body {
 
     .menu-secundari a:last-child {
         border-bottom: none;
+    }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #FFB800;
+    outline-offset: 3px;
+}
+
+.saltar-contenido {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    transform: translateY(-150%);
+
+    display: block;
+    padding: 14px 20px;
+
+    background-color: #087CA7;
+    color: #FFFFFF;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.saltar-contenido:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid #FFB800;
+    outline-offset: 3px;
+}
+
+.peu-pagina {
+    margin-top: 80px;
+    padding: 30px 30px;
+    background-color: #55C5E9;
+    color: #000000;
+    text-align: center;
+    border-top: 5px solid #FFB800;
+}
+
+.peu-pagina h2 {
+    margin: 0;
+    text-align: left;
+}
+
+.peu-pagina nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: -25px 0 30px;
+}
+
+.peu-pagina a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.peu-pagina a:hover {
+    color: #087CA7;
+}
+
+.peu-pagina p {
+    margin: 12px 0;
+}
+
+.peu-pagina p:last-child {
+    border-top: 1px solid #000000;
+    padding-top: 12px;
+}
+
+
+/* =========================================
+   MILLORES D'ACCESSIBILITAT WCAG 2.2 AA
+   ========================================= */
+
+/* 1. Indicador de focus visible amb bon contrast */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 2px #FFFFFF;
+    position: relative;
+    z-index: 10;
+}
+
+/* 2. Botons del menú: hover i focus */
+
+.menu a:hover,
+.menu a:focus-visible,
+.menu-secundari a:hover,
+.menu-secundari a:focus-visible {
+    background-color: #FFB800;
+    color: #000000;
+}
+
+/* 3. Botó de saltar al contingut */
+
+.saltar-contenido {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    transform: translateY(-150%);
+    display: block;
+    padding: 14px 20px;
+    background-color: #087CA7;
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.saltar-contenido:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid #000000;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 2px #FFFFFF;
+}
+
+/* 4. Footer adaptable */
+
+.titol-footer {
+    margin: 0 0 20px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.peu-contingut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.peu-pagina nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px 25px;
+    width: 100%;
+    margin: 0 0 20px;
+}
+
+.peu-pagina nav a {
+    display: inline-block;
+    padding: 8px;
+    overflow-wrap: anywhere;
+}
+
+.peu-pagina a:hover {
+    color: #064D68;
+    text-decoration-thickness: 3px;
+}
+
+.copyright {
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* 5. Adaptació a pantalles estretes i zoom del 400% */
+
+@media (max-width: 600px) {
+
+    .capçelera {
+        flex-direction: column;
+        align-items: stretch;
+        width: calc(100% - 20px);
+        padding: 15px;
+    }
+
+    .logo {
+        align-self: center;
+        max-width: 240px;
+    }
+
+    .menu {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .menu a {
+        width: 100%;
+        min-height: 48px;
+        border-right: none;
+        border-bottom: 2px solid #55C5E9;
+    }
+
+    .acces {
+        width: 100%;
+    }
+
+    .login,
+    .signup {
+        flex: 1;
+        width: auto;
+        min-height: 55px;
+    }
+
+    .menu-secundari {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-secundari a {
+        min-height: 120px;
+        height: auto;
+        border-right: none;
+        border-bottom: 2px solid #087CA7;
+    }
+
+    .banner {
+        height: auto;
+        min-height: 300px;
+    }
+
+    .banner-contenido {
+        width: 90%;
+    }
+
+    .proxima-carrera {
+        margin-top: 100px;
+    }
+
+    .proxima-carrera-titulo {
+        width: 100%;
+        left: 0;
+        font-size: 20px;
+    }
+
+    .info-circuit,
+    .nom-circuit,
+    .dades-circuit {
+        width: 100%;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .peu-pagina {
+        padding: 25px 15px;
+    }
+
+    .peu-pagina nav {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .peu-pagina nav a {
+        max-width: 100%;
+        text-align: center;
+    }
+}
+
+/* 6. Mode d'alt contrast del sistema */
+
+@media (forced-colors: active) {
+
+    a,
+    button,
+    input,
+    select,
+    textarea {
+        forced-color-adjust: auto;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 4px;
+        box-shadow: none;
+    }
+
+    .saltar-contenido {
+        border: 2px solid LinkText;
+        background: Canvas;
+        color: LinkText;
+    }
+
+    .menu a,
+    .login,
+    .signup,
+    .banner-boton,
+    .menu-secundari a {
+        border: 1px solid ButtonText;
+    }
+
+    .peu-pagina,
+    .capçelera,
+    .menu-secundari a {
+        border-color: CanvasText;
     }
 }

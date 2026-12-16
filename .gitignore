@@ -1,0 +1,22 @@
+
+# Credencials i configuració privada
+Config/conexio.php
+Config/recaptcha.php
+Config/social-auth.php
+.env
+.env.*
+
+# Dependències de Composer
+/vendor/
+
+# Fitxers pujats pels usuaris
+/Uploads/*
+!/Uploads/.gitkeep
+
+# Còpies de seguretat i fitxers temporals
+*.log
+*.tmp
+*.bak
+
+# Fitxers de base de dades que poden contenir dades personals
+*.sql
